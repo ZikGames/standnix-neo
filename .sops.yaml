@@ -1,0 +1,17 @@
+# sops encryption rules. Replace REPLACE_ME with the public age keys
+# (see secrets/README.md for how to obtain them).
+keys:
+  - &admin age1g5ty9ch2nzvp4dsquayq0q9azwpdptzeelqarqpm0lla64gj2ufqv88vgy
+  - &zik-pc age14gpcnql474hrty46ytut8umqvqhlxsmkz3w2scxm5z6kq2v39e7q42xjqt
+  - &zik-rpi5 age1562gykgvvmsxgxl43v860hwper6pt8vsq377pgnh5ccrtya9ks3qxu69ca
+creation_rules:
+  - path_regex: secrets/zik-pc\.yaml$
+    key_groups:
+      - age:
+          - *admin
+          - *zik-pc
+  - path_regex: secrets/rpi5/.*\.yaml$
+    key_groups:
+      - age:
+          - *admin
+          - *zik-rpi5

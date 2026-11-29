@@ -1,0 +1,18 @@
+body { background: #1a0f2e; color: #f0e6ff; font-family: Verdana, Arial, sans-serif; font-size: 13px; margin: 0; }
+#wrapper { width: 760px; margin: 0 auto; padding: 12px; }
+#header { background: #ff7a1a; color: #1a0f2e; padding: 14px 16px; }
+#header h1 { margin: 0; font-size: 20px; }
+#motd { margin-top: 6px; font-size: 12px; }
+#search { background: #241736; padding: 12px; border: 1px solid #4a3a6e; margin-top: 8px; }
+#search input { background: #2e1f47; color: #f0e6ff; border: 1px solid #4a3a6e; }
+#layout { margin-top: 8px; }
+#cal-cell, #rem-cell { background: #241736; border: 1px solid #4a3a6e; padding: 12px; vertical-align: top; }
+#layout h2 { font-size: 16px; margin: 0 0 8px; color: #ff9d4d; }
+.cal { width: 100%; border-collapse: collapse; }
+.cal th { font-size: 11px; color: #b9a8d6; padding: 4px; }
+.cal td { text-align: center; padding: 6px 3px; font-size: 12px; }
+.cal td.has-event { background: #3d2a5c; font-weight: bold; color: #ff9d4d; }
+.cal td.today { background: #ff7a1a; color: #1a0f2e; font-weight: bold; }
+.event { padding: 6px 8px; margin: 6px 0; border-left: 3px solid #ff7a1a; background: #2e1f47; }
+
+.elsewhere { margin-top: 8px; font-size: 11px; }

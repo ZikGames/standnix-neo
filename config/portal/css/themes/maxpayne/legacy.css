@@ -1,0 +1,30 @@
+* { margin: 0; padding: 0; }
+body { background-color: #1a1111; color: #e0e0e0; font-family: Arial, sans-serif; font-size: 13px; }
+#header { overflow: hidden; width: 100%; height: 35px; text-align: center; border-bottom: 2px solid #8b0000; background-color: #2a1b1b; color: #ff4d4d; line-height: 35px; margin-bottom: 50px; }
+#main { background-color: #221818; margin-bottom: 90%; margin-left: 30%; margin-right: 25%; }
+#sidebar { float: left; display: inline; width: 20%; margin-left: 5%; color: #ff4d4d; background-color: #221818; }
+#sidebar .block { padding: 8px; }
+#sidebar h2 { font-size: 13px; margin-bottom: 4px; color: #ff4d4d; }
+#sidebar .cal th, #sidebar .cal td { font-size: 11px; padding: 2px; }
+#footer { clear: both; margin-bottom: 0; margin-top: 0; background-color: #110a0a; color: #777777; border-top: 1px solid #331a1a; }
+#main .block { padding: 10px; }
+#search input { border: 1px solid #331a1a; background-color: #1a1111; color: #e0e0e0; padding: 2px 4px; }
+#search input.btn { background-color: #8b0000; color: #ffffff; cursor: pointer; }
+#main h2 { font-size: 16px; margin-bottom: 8px; color: #ff4d4d; }
+a { color: #ff4d4d; }
+.empty { color: #777777; }
+.cal { width: 100%; border-collapse: collapse; }
+.cal th { font-size: 11px; color: #ff4d4d; padding: 4px; }
+.cal td { text-align: center; padding: 4px 3px; font-size: 12px; }
+.cal td.has-event { background-color: #331a1a; font-weight: bold; }
+.cal td.today { background-color: #8b0000; color: #ffffff; font-weight: bold; }
+.event { border-left: 4px solid #8b0000; background-color: #2a1b1b; padding: 4px 8px; margin: 6px 0; }
+
+.post { margin-bottom: 12px; }
+.post h3 { font-size: 14px; }
+.post-date { color: #777777; font-size: 11px; }
+.post-body { margin-top: 8px; }
+
+.gallery img { max-width: 180px; margin: 4px; border: 0; }
+
+.elsewhere { margin-top: 8px; font-size: 11px; }

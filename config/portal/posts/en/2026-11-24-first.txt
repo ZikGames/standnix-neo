@@ -1,0 +1,3 @@
+First post
+---
+<p>The blog works. Posts are plain files in <code>posts/en</code>.</p>

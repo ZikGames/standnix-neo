@@ -1,0 +1,176 @@
+;International dates - English version
+;Format matches dates.txt:
+;  DD/MM Title            - yearly
+;  DD/MM/YYYY Title       - one-time event
+;  Mon2/03 Title          - Nth weekday of month (Mon Tue Wed Thu Fri Sat Sun)
+;  Easter+-N Title        - offset from Western (Catholic) Easter
+;  Fri13                  - Friday the 13th
+;  Moon                   - Full Moon
+;Lines starting with ; are comments.
+
+;JANUARY
+01/01 New Year's Day
+01/01/1863 Emancipation Proclamation issued in the USA
+01/01/1892 Ellis Island immigration station opens
+06/01 Epiphany (Western Christianity)
+07/01/1610 Galileo discovers Jupiter's moons
+17/01/1706 Benjamin Franklin born
+20/01/2009 Barack Obama inaugurated as US President
+27/01 International Holocaust Remembrance Day
+29/01/1886 Karl Benz patents the automobile
+Mon3/01 Martin Luther King Jr. Day (USA)
+
+;FEBRUARY
+02/02 Groundhog Day (USA)
+02/02 World Wetlands Day
+04/02 World Cancer Day
+11/02/1847 Thomas Edison born
+12/02/1809 Charles Darwin born
+14/02 Valentine's Day
+20/02 World Day of Social Justice
+21/02 International Mother Language Day
+22/02/1732 George Washington born
+Mon3/02 Presidents' Day (USA)
+
+;MARCH
+01/03 Zero Discrimination Day
+03/03 World Wildlife Day
+08/03 International Women's Day
+14/03 Pi Day
+15/03 World Consumer Rights Day
+17/03 St. Patrick's Day
+20/03 March Equinox
+20/03 International Day of Happiness
+21/03 World Poetry Day
+21/03 World Down Syndrome Day
+22/03 World Water Day
+24/03 World Tuberculosis Day
+25/03 Tolkien Reading Day
+Sun2/03 Commonwealth Day
+
+;APRIL
+01/04 April Fools' Day
+02/04 World Autism Awareness Day
+07/04 World Health Day
+12/04/1961 Yuri Gagarin becomes the first human in space
+15/04/1912 RMS Titanic sinks
+21/04/0753 Legendary founding of Rome
+22/04 Earth Day
+23/04 St George's Day (England)
+23/04 World Book and Copyright Day
+25/04 Anzac Day (Australia, New Zealand)
+26/04/1986 Chernobyl disaster
+29/04 International Dance Day
+30/04 Walpurgis Night
+Fri13 Friday the 13th!
+Moon Full Moon
+
+;MAY
+01/05 May Day, International Workers' Day
+04/05 Star Wars Day ("May the Fourth be with you")
+05/05 Cinco de Mayo (Mexico)
+08/05 Victory in Europe Day (VE Day)
+09/05 Europe Day (European Union)
+12/05 International Nurses Day
+15/05 International Day of Families
+17/05 World Telecommunication and Information Society Day
+25/05 Towel Day (Douglas Adams)
+25/05 Geek Pride Day
+25/05/1977 Star Wars released in cinemas
+31/05 World No Tobacco Day
+Mon5/05 Memorial Day (USA; last Monday of May, when it exists)
+
+;JUNE
+01/06 International Children's Day
+05/06 World Environment Day
+06/06/1944 D-Day, Normandy landings
+08/06 World Oceans Day
+14/06 Flag Day (USA)
+16/06 Bloomsday (James Joyce)
+18/06/1815 Battle of Waterloo
+20/06 World Refugee Day
+21/06 June Solstice
+21/06 International Day of Yoga
+21/06 World Music Day
+23/06 International Olympic Day
+Sun3/06 Father's Day (USA, UK)
+
+;JULY
+01/07 Canada Day
+04/07/1776 Independence Day (USA)
+11/07 World Population Day
+14/07/1789 Bastille Day (France)
+17/07 World Emoji Day
+20/07/1969 Apollo 11 lands on the Moon
+28/07 World Hepatitis Day
+30/07 International Day of Friendship
+Sat1/07 International Day of Cooperatives
+
+;AUGUST
+06/08/1945 Atomic bombing of Hiroshima
+12/08 International Youth Day
+15/08/1969 Woodstock festival opens
+19/08 World Photography Day
+26/08/1920 Women's suffrage in the USA (19th Amendment)
+Mon5/08 Summer Bank Holiday (UK; last Monday of August, when it exists)
+
+;SEPTEMBER
+08/09 International Literacy Day
+11/09/2001 September 11 attacks
+19/09 International Talk Like a Pirate Day
+21/09 International Day of Peace
+21/09 September Equinox
+27/09 World Tourism Day
+Mon1/09 Labor Day (USA)
+Sun2/09 Grandparents' Day (USA)
+
+;OCTOBER
+01/10 International Day of Older Persons
+01/10 World Vegetarian Day
+02/10 International Day of Non-Violence
+04/10/1957 Sputnik 1, the first artificial satellite, is launched
+04/10 World Animal Day
+05/10 World Teachers' Day
+10/10 World Mental Health Day
+16/10 World Food Day
+24/10 United Nations Day
+31/10 Halloween
+31/10/1517 Martin Luther's 95 Theses. Reformation Day
+Mon2/10 Columbus Day / Indigenous Peoples' Day (USA)
+
+;NOVEMBER
+01/11 All Saints' Day
+02/11 All Souls' Day
+05/11 Guy Fawkes Night (UK)
+07/11/1917 October Revolution in Russia
+11/11 Armistice Day, Veterans Day, Remembrance Day
+13/11 World Kindness Day
+14/11 World Diabetes Day
+16/11 International Day for Tolerance
+19/11 International Men's Day
+20/11 Universal Children's Day
+20/11/1864 Geneva Convention signed
+23/11/1963 Doctor Who first airs on BBC
+Thu4/11 Thanksgiving Day (USA)
+
+;DECEMBER
+01/12 World AIDS Day
+03/12 International Day of Persons with Disabilities
+10/12 Human Rights Day
+13/12 St. Lucia Day (Scandinavia)
+21/12 December Solstice
+24/12 Christmas Eve
+25/12 Christmas Day
+26/12 Boxing Day (UK)
+26/12 Kwanzaa begins
+31/12 New Year's Eve
+
+;MOVABLE FEASTS (Western / Catholic Easter)
+Easter Easter Sunday (Western Christianity)
+Easter-47 Shrove Tuesday (Pancake Day)
+Easter-46 Ash Wednesday
+Easter-2 Good Friday
+Easter+1 Easter Monday
+Easter+39 Ascension Day
+Easter+49 Pentecost (Whit Sunday)
+Easter+50 Whit Monday

@@ -1,0 +1,15 @@
+(portal) {
+	root * /var/www/portal
+	file_server
+	php_fastcgi unix//run/php-fpm/default.sock
+}
+
+example.ru, example.online {
+	encode zstd gzip
+	import portal
+}
+
+example.su {
+	# без сжатия: старые IE капризничают с gzip
+	import portal
+}

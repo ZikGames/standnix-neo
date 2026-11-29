@@ -1,0 +1,2 @@
+/* IE8: уменьшенные картинки без сглаживания */
+.gallery img { -ms-interpolation-mode: bicubic; }

@@ -1,0 +1,3 @@
+/* IE6: колонки календаря плывут по ширине содержимого; max-width не поддерживается */
+.cal { table-layout: fixed; }
+.gallery img { width: expression(this.width > 180 ? "180px" : "auto"); }

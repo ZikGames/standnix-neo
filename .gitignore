@@ -1,0 +1,14 @@
+result
+result-*
+.direnv/
+.pre-commit-config.yaml
+config/figura/cache/
+config/figura/avatars/*.zip
+config/figura/config/*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.bak
+*.log

@@ -1,0 +1,4 @@
+/* Блок «Лаборатория IE»: подключается только в IE (условный комментарий) */
+#ielab h3 { font-size: 13px; margin: 10px 0 4px; }
+#ielab .props { width: 100%; border-collapse: collapse; margin: 6px 0; }
+#ielab .props th, #ielab .props td { border: 1px solid gray; padding: 2px 4px; font-size: 11px; text-align: left; }

@@ -1,0 +1,9 @@
+{
+  flake-file.inputs = {
+    gamemaker-nix.url = "github:skirlez/gamemaker-flake";
+    yoyo-games-runner.url = "github:MichailiK/yoyo-games-runner-nix";
+  };
+  perSystem = { inputs, ... }: {
+    packages.gamemaker = inputs.gamemaker-nix.packages.default;
+  };
+}

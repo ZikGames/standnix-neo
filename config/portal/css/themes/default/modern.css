@@ -1,0 +1,272 @@
+/* modern.css — структура modern + тёмный вид из архивной версии zkdl.ru, акцент #0a6f18 */
+
+:root {
+  --accent: #0a6f18; /* RGB 10, 111, 24 — рамки, кнопки */
+  --accent-light: #4fd45f; /* ссылки и заголовки на тёмном фоне */
+  --bg: #0f1a11; /* фон страницы */
+  --bg-header: #1b2a1d; /* шапка, сайдбар */
+  --bg-main: #162119; /* подложка контента */
+  --bg-footer: #0a110b;
+  --line: #1a331d;
+  --text: #e0e0e0;
+  --muted: #8a9a8c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  padding-bottom: 50px; /* место под фиксированный футер */
+}
+
+header {
+  background-color: var(--bg-header);
+  color: #fff;
+  text-align: center;
+  padding: 6px 10px;
+  border-bottom: 4px solid var(--accent);
+  margin-bottom: 50px;
+}
+
+header .motd {
+  margin-bottom: 4px;
+}
+
+header ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+header a {
+  color: var(--accent-light);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+header a:hover {
+  color: #fff;
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 5vw;
+  margin: 0 25% 90% 5%;
+}
+
+aside {
+  flex: 0 0 20vw;
+  color: var(--text);
+  background-color: var(--bg-header);
+  padding: 8px;
+  border-radius: 5px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+aside section + section {
+  margin-top: 12px;
+}
+
+aside h2 {
+  font-size: 1em;
+  color: var(--accent-light);
+  margin-bottom: 4px;
+}
+
+/* без .layout (как на zkdl.ru): по центру, до 800px */
+main {
+  flex: 1;
+  min-width: 0;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--bg-main);
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+/* внутри .layout — на всю доступную ширину */
+.layout main {
+  max-width: none;
+  margin: 0;
+}
+
+main h1 {
+  font-size: 1.4em;
+  color: var(--accent-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+main h2 {
+  font-size: 1.1em;
+  color: var(--accent-light);
+  margin-bottom: 8px;
+}
+
+main p {
+  margin-bottom: 12px;
+}
+
+main section + section {
+  margin-top: 16px;
+}
+
+main img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  margin-top: 15px;
+}
+
+button {
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: var(--accent-light);
+  color: #0a110b;
+}
+
+button:focus-visible,
+header a:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+.search-box {
+  display: flex;
+  gap: 6px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+
+.search-box button {
+  padding: 4px 12px;
+}
+
+.cal {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cal th {
+  color: var(--accent-light);
+  font-size: 11px;
+  padding: 2px;
+}
+
+.cal td {
+  text-align: center;
+  font-size: 11px;
+  padding: 2px;
+}
+
+.cal td.has-event {
+  background-color: var(--line);
+  font-weight: bold;
+}
+
+.cal td.today {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.event {
+  border-left: 4px solid var(--accent);
+  background-color: var(--bg-header);
+  padding: 4px 8px;
+  margin: 6px 0;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+footer {
+  background-color: var(--bg-footer);
+  color: #777;
+  text-align: center;
+  padding: 15px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid var(--accent);
+}
+
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+    margin: 0 5% 20% 5%;
+  }
+  aside {
+    flex-basis: auto;
+    width: 100%;
+  }
+  main {
+    width: 100%;
+  }
+}
+
+.post {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.post h3 {
+  font-size: 1.05em;
+  color: var(--accent-light);
+}
+
+.post-date {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.post-body {
+  margin-top: 8px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.gallery img {
+  max-width: 180px;
+  max-height: 180px;
+  margin-top: 0;
+}
+
+.elsewhere { margin-top: 8px; font-size: 11px; }
