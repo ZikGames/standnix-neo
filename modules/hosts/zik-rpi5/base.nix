@@ -118,7 +118,9 @@
         };
         hostName = lib.mkDefault "zik-rpi5";
       };
-      services.timesyncd.enable = false;
+      # No RTC battery: rpi5-clock restores a saved time at boot, timesyncd then
+      # corrects the drift once wld0 is up.
+      services.timesyncd.enable = true;
       nixpkgs.hostPlatform = "aarch64-linux";
 
       users.users.root.openssh.authorizedKeys.keys = [

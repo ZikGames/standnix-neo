@@ -21,6 +21,7 @@ Chat and general tasks:
 - qwen3:4b (Q4, ~2.5 GB): the best choice in this size, can reason, knows Russian well. If answers are too long, add `/no_think` to the prompt.
 - llama3.2:3b: fast and accurate.
 - gemma3:4b: decent Russian, may not fit with a large context.
+- gemma4:e2b-it-qat (4.3 GB): the smallest gemma with tool calling, so the only one usable by an agent. Needs ollama 0.40 or newer; the PC has 0.21.1 pinned to nixpkgs-2511 for Pascal CUDA, so it can only run on the Pi.
 - phi4-mini (3.8B): strong in logic and code.
 - qwen3:1.7b and gemma3:1b: if you need maximum speed.
 

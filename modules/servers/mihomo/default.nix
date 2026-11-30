@@ -20,7 +20,7 @@ in
       let
         geoipMetadb = pkgs.fetchurl {
           url = "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb";
-          hash = "sha256-zLdeaOEYGNU+uO1C7wbip9VgR9QdW9TAOXRyuxQVNCA=";
+          hash = "sha256-84s35mFrEesyFCzHMwPyd7ZQRJHhXH7fmvugx6cs13U=";
         };
       in
       {

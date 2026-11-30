@@ -22,6 +22,7 @@
       # Skills are discovered under <config>/skills/<name>/SKILL.md.
       xdg.configFile."opencode/skills/home-sorting/SKILL.md".source = ./ai/skills/home-sorting/SKILL.md;
       xdg.configFile."opencode/skills/deai-code/SKILL.md".source = ./ai/skills/deai-code/SKILL.md;
+      xdg.configFile."opencode/skills/decomment/SKILL.md".source = ./ai/skills/decomment/SKILL.md;
 
       xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
         "$schema" = "https://opencode.ai/config.json";
@@ -56,6 +57,20 @@
               output = 4096;
             };
           };
+          models."qwen3:1.7b" = {
+            name = "Qwen3 1.7B (thinking)";
+            limit = {
+              context = 16384;
+              output = 4096;
+            };
+          };
+          models."qwen3:0.6b" = {
+            name = "Qwen3 0.6B (thinking)";
+            limit = {
+              context = 16384;
+              output = 4096;
+            };
+          };
           models."qwen2.5-coder:7b" = {
             name = "Qwen2.5 Coder 7B";
             limit = {
@@ -68,6 +83,14 @@
           npm = "@ai-sdk/openai-compatible";
           name = "Ollama (Pi 5)";
           options.baseURL = "http://192.168.1.1:11434/v1";
+          models."gemma4:e2b-it-qat" = {
+            name = "Gemma4 E2B (QAT, Pi 5)";
+            limit = {
+              context = 32768;
+              input = 32768;
+              output = 4096;
+            };
+          };
           models."gemma4:e4b" = {
             name = "Gemma4 4B (Pi 5)";
             limit = {

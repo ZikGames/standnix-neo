@@ -10,6 +10,7 @@
         host = "192.168.1.1";
         port = 11434;
         loadModels = [
+          "gemma4:e2b-it-qat"
           "gemma4:e4b"
         ];
 
@@ -22,5 +23,9 @@
           OLLAMA_KEEP_ALIVE = "30m";
         };
       };
+
+      # Inference must never starve DNS, DHCP or the proxy: the model takes
+      # every core it can get, but loses every scheduling contest to them.
+      systemd.services.ollama.serviceConfig.CPUWeight = 50;
     };
 }

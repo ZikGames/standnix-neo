@@ -25,6 +25,8 @@
         loadModels = [
           "qwen2.5-coder:3b"
           "qwen3:4b"
+          "qwen3:1.7b"
+          "qwen3:0.6b"
         ];
 
         environmentVariables = {

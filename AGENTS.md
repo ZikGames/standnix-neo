@@ -82,7 +82,7 @@ LAN gateway).
 
 ## Notes
 
-- `modules/dev/ai/skills/*/SKILL.md` are reference notes; `home-sorting` is installed for
-  opencode by `modules/dev/opencode.nix` (`~/.config/opencode/skills/home-sorting/SKILL.md`),
-  the other three are not.
+- `modules/dev/ai/skills/*/SKILL.md` are reference notes; `home-sorting`, `deai-code` and
+  `decomment` are installed for opencode by `modules/dev/opencode.nix` into
+  `~/.config/opencode/skills/<id>/`, the rest are not. See `docs/skills.md`.
 - History: one topic per change, English messages; do not push unless explicitly asked.
