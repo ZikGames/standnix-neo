@@ -26,8 +26,9 @@
     # ipBlocklists.drop = true in the host config.
     ip-blocklists
 
-    # Local LLM for opencode on the LAN (gemma3:4b, CPU only).
-    ollama-rpi5
+    # Local LLM disabled: 4 GB resident out of 8, and the model is too slow
+    # to drive an agent (7 tok/s, minutes per tool turn).
+    # ollama-rpi5
 
     # Home page: zkdl.ru modern, zkdl.su legacy, en by Accept-Language.
     portal
@@ -42,14 +43,12 @@
     # invidious
     # skylib-backend # first put the hashes in pkgs/skylib-backend/_package.nix
 
-    # homer: its nixpkgs package builds Dart, dart-sass, Ruby gems and rustc
-    # (cargo-auditable) — none of that is cached for aarch64, so on the Pi it is
-    # hours of compiling and more disk than / has. Serve an upstream release
-    # instead, or turn it back on where the closure is substitutable.
+    # homer: its nixpkgs package builds Dart, dart-sass, Ruby gems and rustc —
+    # hours of compiling on the Pi and more disk than / has. See docs/zik-rpi5.md.
     # homer
     # ACME with DNS-01 through reg.ru, credentials in secrets/rpi5/acme.yaml.
     # Without that file the aspect only enables security.acme and Caddy keeps
-    # issuing its own HTTP-01 certificates.
+    # issuing its own HTTP-01 certificates. Details: docs/acme.md.
     acme
     selfhost
     # adguardhome # not together with pihole: both listen on DNS

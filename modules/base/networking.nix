@@ -16,31 +16,14 @@
           # Game servers and Spotify Connect discovery belong to the host that
           # runs them (see modules/apps/spotify.nix), not to every machine: on
           # the gateway the uplink would publish them to the internet.
-          # 25565  # Minecraft
-          # 27015  # Garry's Mod / Source
-          # 7777   # Terraria
         ];
         allowedUDPPorts = [
           # mDNS: LAN discovery, the only port every machine plausibly needs.
           5353
-          # 25565  # Minecraft
-          # 27015  # Garry's Mod / Source
-          # 7777   # Terraria
         ];
-        # A wide 3030-8800 range used to be open here; it exposed mihomo (7890),
-        # homer (8086) and every other local service to the internet.
-        # allowedTCPPortRanges = [
-        #   {
-        #     from = 3030;
-        #     to = 8800;
-        #   }
-        # ];
-        # allowedUDPPortRanges = [
-        #   {
-        #     from = 3030;
-        #     to = 8800;
-        #   }
-        # ];
+        # A 3030-8800 range used to be open here; it exposed mihomo (7890),
+        # homer (8086) and every local service to the internet. See
+        # docs/zik-rpi5.md before opening anything wider than a single port.
       };
     };
 }

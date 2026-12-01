@@ -79,27 +79,6 @@
             };
           };
         };
-        provider.ollama-rpi5 = {
-          npm = "@ai-sdk/openai-compatible";
-          name = "Ollama (Pi 5)";
-          options.baseURL = "http://192.168.1.1:11434/v1";
-          models."gemma4:e2b-it-qat" = {
-            name = "Gemma4 E2B (QAT, Pi 5)";
-            limit = {
-              context = 32768;
-              input = 32768;
-              output = 4096;
-            };
-          };
-          models."gemma4:e4b" = {
-            name = "Gemma4 4B (Pi 5)";
-            limit = {
-              context = 32768;
-              input = 32768;
-              output = 4096;
-            };
-          };
-        };
       };
     };
 }

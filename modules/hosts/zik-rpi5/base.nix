@@ -21,10 +21,8 @@
       # Only what is specific to the gateway is here.
       nix.settings.trusted-users = [ "zik" ];
 
-      # aarch64 paths come from the nixos-raspberrypi cache. It is deliberately
-      # not in the shared settings: it answers 404 for most paths and this nix
-      # (2.34.9) fails the whole request on that, which broke every build on
-      # zik-pc.
+      # Not in the shared settings: the cache 404s most paths, and nix 2.34.9
+      # fails the whole request on a 404. Why: docs/zik-rpi5.md.
       nix.settings.extra-substituters = [
         "https://nixos-raspberrypi.cachix.org"
       ];
@@ -32,19 +30,16 @@
         "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
       ];
 
-      # markdown-it-py's checks pull pytest-regressions -> matplotlib -> the rpi
-      # ffmpeg -> wayland -> mdbook -> rustc, none cached for aarch64: hours of
-      # source builds on the Pi. The gateway does not run python package tests.
+      # Checks pull rustc through the rpi ffmpeg; the gateway runs no tests.
+      # Each override is explained in docs/zik-rpi5.md.
       nixpkgs.overlays = [
         (final: prev: {
           python313 = prev.python313.override {
             packageOverrides = pyfinal: pyprev: {
               markdown-it-py = pyprev.markdown-it-py.overridePythonAttrs { doCheck = false; };
 
-              # pihole-ftl -> mbedtls 4 -> jsonschema -> rpds-py (Rust extension).
-              # cache.nixos.org has no aarch64 build for this revision, so the
-              # whole maturin -> cargo -> rustc chain would be compiled from
-              # source. The upstream manylinux aarch64 wheel is the same version.
+              # pihole-ftl -> mbedtls -> jsonschema -> rpds-py: the Rust chain
+              # is not cached for aarch64, the upstream wheel is the same version.
               "rpds-py" = pyfinal.buildPythonPackage {
                 pname = "rpds-py";
                 version = "0.30.0";
@@ -65,10 +60,8 @@
           # mbedtls checks alone also pull jsonschema; keep its checks off.
           mbedtls = prev.mbedtls.overrideAttrs { doCheck = false; };
 
-          # security.acme calls ${pkgs.flock}/bin/flock. That package is
-          # discoteq/flock, and its man page is built with ronn -> ruby ->
-          # nokogiri -> cargo -> rustc, none of it cached for aarch64. util-linux
-          # already ships a compatible flock (-n, fd and command forms).
+          # discoteq/flock builds its man page through ronn -> ruby -> rustc.
+          # util-linux ships a compatible flock.
           flock = final.runCommandLocal "flock-util-linux" { } ''
             mkdir -p $out/bin
             ln -s ${final.util-linux}/bin/flock $out/bin/flock
@@ -118,8 +111,8 @@
         };
         hostName = lib.mkDefault "zik-rpi5";
       };
-      # No RTC battery: rpi5-clock restores a saved time at boot, timesyncd then
-      # corrects the drift once wld0 is up.
+      # No RTC battery: the saved timestamp is restored at boot, timesyncd
+      # corrects it once wld0 is up. Without both, ACME fails after a power cut.
       services.timesyncd.enable = true;
       nixpkgs.hostPlatform = "aarch64-linux";
 

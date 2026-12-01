@@ -74,19 +74,8 @@
           # falls back on every first request.
           443
         ];
-        # Range removed on purpose: it published mihomo on 7890 to the internet.
-        # allowedTCPPortRanges = [
-        #   {
-        #     from = 3030;
-        #     to = 8800;
-        #   }
-        # ];
-        # allowedUDPPortRanges = [
-        #   {
-        #     from = 3030;
-        #     to = 8800;
-        #   }
-        # ];
+        # A 3030-8800 range used to be open here; it published mihomo on 7890
+        # and every other local service. Do not restore it, see docs/zik-rpi5.md.
       };
 
       networking.nat = {
@@ -94,8 +83,8 @@
         externalInterface = "wld0";
         internalInterfaces = [ "eth0" ];
 
-        # Port forwarding from wld0 to machines on the LAN. Template: uncomment and adjust.
-        # The upstream router (192.168.0.1) must also forward the port to the Pi's wld0 address.
+        # Port forwarding from wld0 to machines on the LAN. The upstream router
+        # (192.168.0.1) must forward the port to the Pi's wld0 address as well.
         forwardPorts = [
           (forward "tcp" 25565 { })
           (forward "udp" 25565 { })
