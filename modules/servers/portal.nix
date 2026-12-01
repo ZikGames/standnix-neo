@@ -1,11 +1,8 @@
 { den, ... }:
 {
   den.aspects.portal.includes = [ den.aspects.selfhost ];
-  # The home page from config/portal (upstream zip lacked index.php; it is written here).
-  # Two domains, one app: .su serves the legacy layout, .ru the modern one.
-  # Language follows the visitor's Accept-Language (ru by default), not the domain.
-  # Served by the gateway Caddy as ordinary vhosts — never via services.caddy.configFile,
-  # which would wipe the selfhost vhosts (pihole included).
+  # The home page: two domains, one app, language from Accept-Language.
+  # Plain vhosts, never services.caddy.configFile. See docs/portal.md.
   den.aspects.portal.nixos =
     { config, lib, ... }:
     let

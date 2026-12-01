@@ -9,9 +9,8 @@
     {
       networking.hostName = "zik-pc";
 
-      # DNS — Pi-hole on the gateway (`modules/servers/pihole.nix`), which also
-      # forwards queries to unbound. On this host the `dnscrypt` aspect
-      # overrides it with ::1 and encrypted DNS.
+      # Pi-hole on the gateway; the dnscrypt aspect overrides this with ::1.
+      # See docs/zik-pc.md.
       networking.nameservers = [ "192.168.1.1" ];
     };
 }

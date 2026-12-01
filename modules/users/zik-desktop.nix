@@ -43,9 +43,8 @@
           owner = "zik";
         };
 
-        # jj keeps its identity in its own TOML config and does not read git
-        # config, so the same secret is rendered again as a complete jj config.
-        # The file stays outside the store and is symlinked from ~/.config/jj.
+        # jj does not read git config, so it gets its own rendered TOML,
+        # from the same secret.
         sops.templates.jj-config = {
           content = ''
             [user]
@@ -65,15 +64,12 @@
         };
         systemd.user.startServices = "sd-switch";
 
-        # jj reads the rendered config straight from /run/secrets, so the
-        # address never lands in the store.
+        # Symlinked out of the store, so the address stays a secret.
         home.file.".config/jj/config.toml".source =
           config.lib.file.mkOutOfStoreSymlink "/run/secrets/rendered/jj-config";
 
         programs.git = {
           enable = true;
-          # The address lives in the sops secret `git-email`, rendered into
-          # this file at activation; the store copy holds only the name.
           includes = [ { path = "/run/secrets/rendered/git-email"; } ];
           settings = {
             credential.helper = "keepassxc";

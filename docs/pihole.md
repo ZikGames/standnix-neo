@@ -98,6 +98,21 @@ journalctl -u pihole-ftl-setup.service -b
 In the web interface: **Settings → Lists** — you can see all lists and the number
 of domains in each.
 
+## The reverse proxy in front of the admin UI
+
+`selfhost.vhosts.pihole` proxies to `127.0.0.1:8081` and answers 403 to
+anything outside `lanSubnet`. Two traps live here.
+
+**Do not use `bind` in this vhost.** Caddy would open a second server on
+`192.168.1.1:443` holding only this site, and every other host arriving at
+that address would get an empty 200 instead of its page — the portal on the
+LAN, because Pi-hole resolves `zkdl.ru` to the gateway. The vhost belongs in
+the shared `:443` server.
+
+**`services.pihole-web` is a shim, not a service.** It has no unit of its
+own; the option fills pihole-FTL's webserver settings (port, domain,
+webroot), and the vhost above proxies to exactly that port.
+
 ## Old lists
 
 StevenBlack and hagezi pro were removed from the config, but remain in the Pi-hole

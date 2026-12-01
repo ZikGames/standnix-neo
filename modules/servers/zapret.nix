@@ -2,14 +2,9 @@
   ...
 }:
 {
-  # DPI bypass on the gateway: nfqws from zapret rewrites TLS ClientHello/QUIC
-  # so that the DPI (TSPU) does not recognize the domain, while the server receives the full request.
-  #
-  # This is neither a VPN nor a proxy: traffic goes directly. It only helps where
-  # the TCP connection is established but breaks at TLS/SNI. IP-based blocks
-  # (Telegram ranges and the like) cannot be bypassed this way.
-  #
-  # Enabled on the host: den.aspects.zapret + zapret.enable = true.
+  # DPI bypass on the gateway: nfqws rewrites TLS ClientHello/QUIC so the
+  # DPI (TSPU) does not see the domain. Not a VPN or proxy: it only helps
+  # where TCP connects but TLS/SNI breaks. See docs/zapret.md.
   den.aspects.zapret.nixos =
     {
       config,

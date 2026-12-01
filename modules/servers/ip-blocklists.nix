@@ -1,11 +1,8 @@
 { ... }:
 {
-  # Blocking IPs from ShadowWhisperer/IPs on the gateway. Pi-hole filters domains,
-  # while these lists are addresses (honeypot feeds), so they belong in netfilter.
-  #
-  # Lists arrive once a day, are placed in an in-memory nftables set, and work
-  # without writing to disk. By default the rule only counts hits
-  # (monitoring mode); to actually block — ipBlocklists.drop = true.
+  # Honeypot IP lists in nftables: Pi-hole filters domains, these are
+  # addresses. Watch mode by default; ipBlocklists.drop = true to block.
+  # Details and verification: docs/ip-blocklists.md.
   den.aspects.ip-blocklists = {
     nixos =
       {
@@ -181,10 +178,8 @@
               hardening
               {
                 Type = "oneshot";
-                # StateDirectory creates /var/lib/ip-blocklists before the mount
-                # namespace is set up. A bare ReadWritePaths on a missing path
-                # fails with 226/NAMESPACE, which is why every update since the
-                # first boot died before the script could mkdir.
+                # StateDirectory creates the path before the mount namespace is
+                # set up; a bare ReadWritePaths on a missing one fails 226/NAMESPACE.
                 StateDirectory = "ip-blocklists";
               }
             ];

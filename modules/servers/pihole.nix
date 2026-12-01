@@ -69,10 +69,9 @@ in
           }
         ) lists;
 
-        # The stock pihole-ftl-setup from nixpkgs re-adds
-        # lists on every boot and fails on the response "The item is already present"
-        # (fixed in nixpkgs 6dadaf4, but nixos-raspberrypi pulls ac588ef).
-        # Here the same logic, but only missing lists are added.
+        # nixos-raspberrypi pins a pihole-ftl-setup that fails on every repeated
+        # boot with "The item is already present"; the same logic, idempotent.
+        # See docs/pihole.md.
         setupScript = ''
           # api.sh accesses API_URL before assignment — cannot use -u
           set +u
@@ -155,12 +154,9 @@ in
         };
       in
       {
-        # The admin UI is LAN-only. Do not use `bind` here: it makes Caddy open
-        # a separate server on 192.168.1.1:443 holding only this vhost, and
-        # every other host that arrives at that address (the portal on LAN,
-        # since Pi-hole resolves zkdl.ru to the gateway) gets an empty 200
-        # instead of its site. Keep the vhost in the shared :443 server and
-        # refuse clients that are not on the home network.
+        # LAN-only, inside the shared :443 server. `bind` would open a second
+        # server on 192.168.1.1:443 and every other vhost there would answer
+        # with an empty 200. See docs/pihole.md.
         selfhost.vhosts.pihole = {
           port = webPort;
           extraConfig = ''
@@ -213,9 +209,8 @@ in
           };
         };
 
-        # No unit of its own: this option is the compatibility shim that fills
-        # pihole-FTL's webserver settings (port, domain, webroot). The vhost
-        # above proxies to exactly this port.
+        # Shim only, no unit: fills FTL's webserver settings, and the vhost
+        # above proxies to this port.
         services.pihole-web = {
           enable = true;
           ports = [ "127.0.0.1:${toString webPort}" ];

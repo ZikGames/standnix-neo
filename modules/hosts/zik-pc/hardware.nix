@@ -46,9 +46,8 @@ let
       fileSystems."/win" = {
         device = "/dev/disk/by-uuid/A44E2EB74E2E81E2";
         fsType = "ntfs";
-        # Windows leaves the volume flagged dirty (fast startup, hibernation),
-        # so ntfsck refuses and the mount fails. Keep the whole thing out of the
-        # boot transaction: nothing references /win, mount it by hand when needed.
+        # Windows leaves it dirty (fast startup, hibernation) and ntfsck
+        # refuses, so keep it out of the boot transaction. docs/zik-pc.md.
         options = [
           "nofail"
           "noauto"
