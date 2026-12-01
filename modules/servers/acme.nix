@@ -46,7 +46,11 @@ in
               # DNS-01 through reg.ru (lego provider "regru"): one certificate
               # for both domains and their wildcards, no dependency on port 80.
               dnsProvider = "regru";
+              # reg.ru publishes the TXT after ~6 min, longer than lego's
+              # default two-minute check. Global flag, so not in RunFlags.
+              # See docs/acme.md.
               dnsPropagationCheck = true;
+              extraLegoFlags = [ "--dns.propagation-wait=10m" ];
               credentialFiles = {
                 REGRU_USERNAME_FILE = config.sops.secrets.acme-regru-username.path;
                 REGRU_PASSWORD_FILE = config.sops.secrets.acme-regru-password.path;
